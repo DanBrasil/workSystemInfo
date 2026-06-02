@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comércio Seguro — Alerta contra golpes digitais</title>
+<meta name="description" content="Guia rápido de proteção contra golpes online para pequenos empreendedores e comerciantes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1a1410;
+    --paper:#f7f2e9;
+    --paper-2:#efe7d7;
+    --alert:#d6453b;
+    --alert-deep:#a8322a;
+    --gold:#caa24a;
+    --green:#2f7d57;
+    --line:#d8cdb8;
+    --shadow:0 2px 0 var(--ink);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Spectral",Georgia,serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+    background-image:radial-gradient(var(--paper-2) 1px,transparent 1px);
+    background-size:22px 22px;
+  }
+  h1,h2,h3,.dsp{font-family:"Bricolage Grotesque",sans-serif;line-height:1.05;letter-spacing:-.02em}
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px}
+
+  /* Header */
+  header{border-bottom:3px solid var(--ink);background:var(--paper)}
+  .topbar{display:flex;align-items:center;gap:12px;padding:18px 24px;max-width:920px;margin:0 auto}
+  .badge{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:13px;
+    background:var(--ink);color:var(--paper);padding:4px 10px;border-radius:3px;letter-spacing:.04em}
+  .topbar small{margin-left:auto;font-size:13px;opacity:.65}
+
+  /* Hero */
+  .hero{padding:64px 0 48px;position:relative}
+  .siren{display:inline-block;font-size:13px;font-weight:600;font-family:"Bricolage Grotesque",sans-serif;
+    color:var(--alert-deep);border:2px solid var(--alert);border-radius:40px;padding:5px 14px;
+    text-transform:uppercase;letter-spacing:.12em;margin-bottom:22px}
+  .hero h1{font-size:clamp(40px,8vw,76px);font-weight:800;max-width:14ch}
+  .hero h1 em{font-style:normal;color:var(--alert);position:relative}
+  .hero p{font-size:clamp(18px,2.4vw,22px);max-width:54ch;margin-top:22px;opacity:.85}
+  .cta{display:inline-flex;align-items:center;gap:10px;margin-top:32px;
+    background:var(--ink);color:var(--paper);font-family:"Bricolage Grotesque",sans-serif;font-weight:600;
+    text-decoration:none;padding:14px 24px;border-radius:4px;box-shadow:5px 5px 0 var(--alert);
+    transition:transform .12s ease,box-shadow .12s ease}
+  .cta:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--alert)}
+
+  /* Section heading */
+  .sec{padding:54px 0;border-top:2px dashed var(--line)}
+  .kicker{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:13px;
+    text-transform:uppercase;letter-spacing:.14em;color:var(--alert-deep);margin-bottom:8px}
+  .sec h2{font-size:clamp(28px,4.5vw,40px);font-weight:800;margin-bottom:8px}
+  .sec .lead{opacity:.8;max-width:60ch;margin-bottom:30px}
+
+  /* Scam cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .card{background:var(--paper);border:2px solid var(--ink);border-radius:6px;padding:22px;
+    position:relative;transition:transform .12s ease}
+  .card:hover{transform:translateY(-4px)}
+  .card .num{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:14px;
+    background:var(--alert);color:#fff;width:30px;height:30px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .card h3{font-size:21px;font-weight:600;margin-bottom:8px}
+  .card p{font-size:15.5px;opacity:.85}
+  .card .flag{margin-top:14px;font-size:13.5px;font-family:"Bricolage Grotesque",sans-serif;
+    color:var(--alert-deep);font-weight:600}
+
+  /* Checklist */
+  .check{background:var(--ink);color:var(--paper);border-radius:10px;padding:36px;margin-top:6px}
+  .check h2{color:var(--paper)}
+  .check .kicker{color:var(--gold)}
+  .check .lead{opacity:.8;color:var(--paper)}
+  .checklist{list-style:none;margin-top:22px;display:grid;gap:12px}
+  .checklist li{display:flex;gap:14px;align-items:flex-start;cursor:pointer;
+    padding:14px 16px;border:1px solid rgba(247,242,233,.25);border-radius:6px;
+    transition:background .12s ease}
+  .checklist li:hover{background:rgba(247,242,233,.06)}
+  .box{flex:0 0 22px;width:22px;height:22px;border:2px solid var(--gold);border-radius:4px;
+    margin-top:2px;display:flex;align-items:center;justify-content:center;font-weight:800;
+    font-family:"Bricolage Grotesque",sans-serif;color:var(--ink);transition:background .12s ease}
+  .checklist li.done .box{background:var(--green);border-color:var(--green);color:#fff}
+  .checklist li.done .txt{opacity:.55;text-decoration:line-through}
+  .txt{font-size:16px}
+  .score{margin-top:24px;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:15px}
+  .bar{height:10px;background:rgba(247,242,233,.18);border-radius:20px;margin-top:10px;overflow:hidden}
+  .bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--green));
+    transition:width .35s ease}
+
+  /* Tips */
+  .tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .tip{border-left:4px solid var(--green);padding:6px 0 6px 18px}
+  .tip h3{font-size:18px;font-weight:600;margin-bottom:4px}
+  .tip p{font-size:15px;opacity:.85}
+
+  /* Emergency */
+  .sos{background:var(--alert);color:#fff;border-radius:10px;padding:30px 32px;margin-top:6px}
+  .sos h2{color:#fff}
+  .sos ol{margin:16px 0 0 20px;font-size:16.5px}
+  .sos li{margin-bottom:8px}
+  .sos strong{font-family:"Bricolage Grotesque",sans-serif}
+
+  footer{border-top:3px solid var(--ink);padding:34px 0;margin-top:40px;font-size:14px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;opacity:.8}
+  footer a{color:var(--alert-deep)}
+
+  @media(max-width:560px){.check,.sos{padding:24px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <span class="badge">COMÉRCIO SEGURO</span>
+    <small>Projeto de extensão · Sistemas de Informação e Sociedade</small>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HERO -->
+  <section class="hero">
+    <span class="siren">⚠ Alerta para empreendedores</span>
+    <h1>Não deixe um <em>golpe</em> levar o seu negócio.</h1>
+    <p>Um guia rápido e direto para pequenos comerciantes reconhecerem fraudes digitais, protegerem seus dados e não caírem em armadilhas no Pix, no WhatsApp e nas redes sociais.</p>
+    <a class="cta" href="#golpes">Conhecer os golpes mais comuns →</a>
+  </section>
+
+  <!-- GOLPES -->
+  <section class="sec" id="golpes">
+    <div class="kicker">Fique de olho</div>
+    <h2>Os 5 golpes que mais atingem o pequeno comércio</h2>
+    <p class="lead">Os golpistas miram quem vende rápido e confia no boca a boca. Conheça as táticas mais usadas.</p>
+    <div class="grid">
+      <article class="card">
+        <div class="num">1</div>
+        <h3>Comprovante de Pix falso</h3>
+        <p>O cliente mostra um "comprovante" na tela do celular, mas o dinheiro nunca entra na sua conta.</p>
+        <div class="flag">▸ Só confie quando o valor aparecer no SEU extrato.</div>
+      </article>
+      <article class="card">
+        <div class="num">2</div>
+        <h3>Clonagem de WhatsApp</h3>
+        <p>Roubam seu número e passam a pedir dinheiro aos seus clientes se passando por você.</p>
+        <div class="flag">▸ Ative a confirmação em duas etapas hoje mesmo.</div>
+      </article>
+      <article class="card">
+        <div class="num">3</div>
+        <h3>Perfil falso da sua loja</h3>
+        <p>Criam um Instagram parecido com o seu, anunciam "promoções" e levam o PIX dos clientes.</p>
+        <div class="flag">▸ Avise seus clientes qual é o perfil oficial.</div>
+      </article>
+      <article class="card">
+        <div class="num">4</div>
+        <h3>Link e mensagem falsa (phishing)</h3>
+        <p>"Sua maquininha foi bloqueada, clique aqui." O link rouba suas senhas e dados bancários.</p>
+        <div class="flag">▸ Banco e maquininha não pedem senha por link.</div>
+      </article>
+      <article class="card">
+        <div class="num">5</div>
+        <h3>Falsa central / falso funcionário</h3>
+        <p>Ligam dizendo ser do banco e pedem para você "confirmar" um código que chegou no SMS.</p>
+        <div class="flag">▸ Nunca repasse códigos recebidos por SMS.</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CHECKLIST -->
+  <section class="sec">
+    <div class="check">
+      <div class="kicker">Sua proteção em 6 passos</div>
+      <h2>Seu negócio está protegido?</h2>
+      <p class="lead">Marque o que você já faz. Quanto mais verde, mais difícil você é de enganar.</p>
+      <ul class="checklist" id="list">
+        <li><span class="box"></span><span class="txt">Ativei a verificação em duas etapas no WhatsApp</span></li>
+        <li><span class="box"></span><span class="txt">Confiro o Pix no extrato antes de entregar o produto</span></li>
+        <li><span class="box"></span><span class="txt">Uso senhas fortes e diferentes para banco e redes sociais</span></li>
+        <li><span class="box"></span><span class="txt">Nunca clico em links de "bloqueio" ou "prêmio" recebidos</span></li>
+        <li><span class="box"></span><span class="txt">Sei qual é o perfil oficial do meu negócio e divulgo isso</span></li>
+        <li><span class="box"></span><span class="txt">Nunca repasso códigos que chegam por SMS a ninguém</span></li>
+      </ul>
+      <div class="score" id="score">0 de 6 hábitos seguros ativados</div>
+      <div class="bar"><span id="bar"></span></div>
+    </div>
+  </section>
+
+  <!-- TIPS -->
+  <section class="sec">
+    <div class="kicker">Hábitos que salvam</div>
+    <h2>Regras de ouro do dia a dia</h2>
+    <p class="lead">Quatro atitudes simples que reduzem drasticamente o risco de cair em um golpe.</p>
+    <div class="tips">
+      <div class="tip"><h3>Desconfie da pressa</h3><p>Golpista sempre cria urgência: "é agora ou perde". Respire e confira com calma.</p></div>
+      <div class="tip"><h3>Confirme pelo canal oficial</h3><p>Ligou alguém do "banco"? Desligue e ligue você mesmo no número do cartão.</p></div>
+      <div class="tip"><h3>Veja o dinheiro, não a tela</h3><p>Comprovante na tela não é pagamento. Pagamento é o saldo na sua conta.</p></div>
+      <div class="tip"><h3>Senha é só sua</h3><p>Nenhuma empresa séria pede senha ou código por telefone, link ou mensagem.</p></div>
+    </div>
+  </section>
+
+  <!-- SOS -->
+  <section class="sec">
+    <div class="sos">
+      <h2>Caí num golpe. E agora?</h2>
+      <ol>
+        <li><strong>Aja rápido:</strong> contate o banco e peça o bloqueio imediato e o "MED" (Mecanismo Especial de Devolução do Pix).</li>
+        <li><strong>Troque suas senhas</strong> de banco, e-mail e redes sociais.</li>
+        <li><strong>Registre um Boletim de Ocorrência</strong> (pode ser online, na delegacia eletrônica do seu estado).</li>
+        <li><strong>Avise seus clientes</strong> se o golpe usou o nome do seu negócio.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 · Comércio Seguro — material educativo de uso livre.</span>
+    <span>Conteúdo informativo. Em caso de fraude, procure seu banco e a polícia.</span>
+  </div>
+</footer>
+
+<script>
+  const list = document.getElementById('list');
+  const items = [...list.querySelectorAll('li')];
+  const scoreEl = document.getElementById('score');
+  const bar = document.getElementById('bar');
+  function update(){
+    const done = items.filter(i=>i.classList.contains('done')).length;
+    scoreEl.textContent = done + ' de ' + items.length + ' hábitos seguros ativados';
+    bar.style.width = (done/items.length*100) + '%';
+    if(done===items.length){ scoreEl.textContent = '✓ Excelente! Você está bem protegido.'; }
+  }
+  items.forEach(li=>{
+    li.addEventListener('click', ()=>{
+      li.classList.toggle('done');
+      li.querySelector('.box').textContent = li.classList.contains('done') ? '✓' : '';
+      update();
+    });
+  });
+</script>
+</body>
+</html>
